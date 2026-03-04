@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=Anton&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "EB Garamond", Georgia, serif;
+  --font-display: "Cinzel", serif;
+  --font-impact: "Anton", sans-serif;
+
+  --color-void: #050508;
+  --color-deep: #0a0a12;
+  --color-surface: #12121f;
+  --color-gold: #c9a84c;
+  --color-gold2: #f2d472;
+  --color-silver: #a8b4c8;
+  --color-muted: #666675;
+  --color-text: #e8e0d0;
+
+  --border-gold: rgba(201, 168, 76, 0.15);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    @apply bg-void;
+  }
+  body {
+    @apply text-text font-sans font-light overflow-x-hidden selection:bg-gold selection:text-void;
+  }
+}
+
+@layer utilities {
+  .atmosphere {
+    background: 
+      radial-gradient(circle at 20% 30%, rgba(40, 20, 80, 0.4) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(20, 40, 80, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(10, 10, 20, 1) 0%, transparent 100%);
+    @apply fixed inset-0 pointer-events-none z-0;
+  }
+
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .text-edge-outline {
+    -webkit-text-stroke: 1px rgba(201, 168, 76, 0.3);
+    color: transparent;
+  }
+
+  .book-3d {
+    perspective: 1200px;
+  }
+
+  .book-face {
+    @apply relative overflow-hidden flex flex-col justify-between p-10;
+    background: linear-gradient(165deg, #1a1630 0%, #0d0d1a 40%, #050508 100%);
+    box-shadow: 
+      -10px 0 30px rgba(0,0,0,0.5),
+      0 30px 60px rgba(0,0,0,0.8),
+      0 0 0 1px rgba(201,168,76,0.2) inset;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .fracture-line {
+    @apply absolute bg-gold/20 blur-[1px];
+    height: 1px;
+    width: 100%;
+    transform: rotate(-15deg);
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .shimmer-gold {
+    background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.2), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite linear;
+  }
+}
